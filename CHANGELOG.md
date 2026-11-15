@@ -1,14 +1,37 @@
 # Changelog
 
-What changed in each release of JellyFin [PS] (called JellyFin [PS3] until
-3.4.0), newest first.
+What changed in each release, newest first.
 
-Releases from 3.3 on are by jw-notes. They start from
-[vortigauntlet's](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio)
-3.2.3, which jw-notes fixed (much of it by hand) before making this version
-public: it froze on the Home screen on real hardware, ran out of memory at
-1080p, and had sign-in and update-check bugs (see 3.3.0 below). vortigauntlet's own release notes for 3.2.3
-and earlier are kept at the end, as he wrote them.
+Releases up to 3.2.3 and from 3.7.0 are vortigauntlet's. Releases 3.3.0 to
+3.6.0 are [jw-notes'](https://github.com/jw-notes/JellyFin-PS3) JellyFin [PS],
+which continued from 3.2.3; their notes are kept below as jw-notes wrote them,
+and 3.7.0 merges that work back in.
+
+## 3.7.0
+
+Released 2026-11-15. A modified version of JellyFin [PS] 3.6.0 by jw-notes
+(see [NOTICE](NOTICE)).
+
+- **Everything from JellyFin [PS] 3.3.0 to 3.6.0 by jw-notes is merged in**: the
+  Classic layout, in-app updates, a sign-in and settings per PS3 user with Share
+  Sign-in, the Options menu on `START`, chapters, the smooth scrub bar, the Live TV
+  fixes and genre tabs, Direct Play, FAT32 downloads, MP4 / MOV files, `.srt`
+  subtitles and Dolby Digital Plus from USB drives, subtitles in Chinese, Japanese,
+  Korean, Hebrew, Arabic and Persian, live search with recent searches and
+  filters, the Artwork screensaver, seven more themes, the About page, the freeze
+  watchdog and the memory and sign-in fixes. Each is described under its own
+  release below.
+- **XMB is the default layout.** A layout already chosen in Settings → Display →
+  Layout is kept. Anyone coming from JellyFin [PS] who never chose one moves from
+  Classic to XMB, and can switch back there.
+- **The XMB Wave theme and the poster screensaver are the defaults** until a
+  theme or screensaver is chosen. Deep Ocean and the other six jw-notes themes
+  and the Artwork screensaver are still in Settings → Display.
+- **The app is named Jellyfin PS3 and sits at the top of the Game column**, as
+  it did up to 3.2.3. It has the same title ID as 3.2.3 and JellyFin [PS], so it
+  installs over either and keeps the sign-in, settings and save data.
+- **Updates come from this repository's releases** (Settings → System → Software
+  Update).
 
 ## 3.6.0
 
@@ -386,8 +409,7 @@ Classic's plain background when you leave. The saved choice and Off option are k
 
 # Earlier releases (vortigauntlet)
 
-vortigauntlet's release notes, unchanged. The problems fixed in 3.3.0 above
-were present in these versions.
+The release notes for 3.2.3 and earlier, unchanged.
 
 ## 3.2.3
 

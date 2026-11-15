@@ -1,17 +1,19 @@
 # Credits
 
-JellyFin [PS] is built on other people's work. Thank you to all of them.
+Jellyfin PS3 is built on other people's work. Thank you to all of them.
 
 ## People
 
 - **[vortigauntlet](https://github.com/vortigauntlet)**: the
-  [LosslessAudio fork](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio) this
-  continues. Lossless TrueHD and DTS-HD, the XMB interface, JellyWave and JellyDrop, 24 Hz
+  [LosslessAudio fork](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio), this
+  repository. Lossless TrueHD and DTS-HD, the XMB interface, JellyWave and JellyDrop, 24 Hz
   output, Live TV, offline downloads, USB media and most of the app as it is today.
 - **[MontyMcK](https://github.com/MontyMcK)** (Monty McKeefry, also Tuggs-Bunny): wrote the
   original [JellyFin-PS3](https://github.com/MontyMcK/JellyFin-PS3) client.
 - **Ethan Hammer**, **Lucian** and **orbisai0security**: contributions to the original and the fork.
-- **jw-notes**: this version (see [CHANGELOG.md](CHANGELOG.md)) and the seven extra themes.
+- **[jw-notes](https://github.com/jw-notes)**: [JellyFin [PS]](https://github.com/jw-notes/JellyFin-PS3),
+  releases 3.3 to 3.6 (see [CHANGELOG.md](CHANGELOG.md)), and the seven extra themes. From 3.7.0
+  this app is based on JellyFin [PS] for PS3 by jw-notes.
 - Parts of the code across the projects were written with the help of Claude (Anthropic).
 
 Every commit, and who made it, is in the git history.
@@ -52,4 +54,4 @@ it from the console's firmware. See [source/gfx/fonts/LICENSES.md](source/gfx/fo
 
 ## License
 
-JellyFin [PS] is GPLv3, see [LICENSE](LICENSE). Each bundled component keeps its own licence.
+Jellyfin PS3 is GPLv3, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Each bundled component keeps its own licence.

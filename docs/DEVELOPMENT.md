@@ -1,4 +1,4 @@
-# Developing JellyFin [PS]
+# Developing Jellyfin PS3
 
 How to build, test, try out and release the app. For what the app does, see the
 [manual](MANUAL.md); for what changed in each version, see
@@ -215,7 +215,7 @@ source/
   video/    TS demux, MKV and MP4 demuxers and their TS writer, hardware decoder, jitter buffer
 tests/      Host tests (Makefile.host)
 tools/      Docker image, package checker, translation and font tools
-themes/     Theme .ini files (themes/jw-notes/ for the newer ones)
+themes/     Theme .ini files (themes/jw-notes/ for jw-notes' seven)
 subtitle-fonts/  The CJK, Hebrew and Arabic subtitle fonts, shipped in USRDIR/fonts
 docs/       Manual, design notes; docs/history/ for finished plans
 ```

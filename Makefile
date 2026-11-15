@@ -5,7 +5,8 @@ $(error "Please set PSL1GHT in your environment. export PSL1GHT=<path>")
 endif
 
 ICON0       ?= $(CURDIR)/ICON0.PNG
-# Custom metadata installs the native client under TV / Video Services.
+# sfo.xml: the stock template plus ITEM_PRIORITY (pins the app to the top of
+# the Game column, as ManaGunZ does) and the APP_VER the XMB shows.
 SFOXML      ?= $(CURDIR)/sfo.xml
 
 include $(PSL1GHT)/ppu_rules
@@ -31,7 +32,7 @@ INCLUDES    := source/audio source/audio/dcahd \
                source/util source/cache source/video source/music source/spu \
                source/offline source/local third_party/mohasi_fs source/i18n
 
-TITLE       := JellyFin [PS]
+TITLE       := Jellyfin PS3
 APPID       := JFPS30000
 CONTENTID   := UP0001-$(APPID)_00-0000000000000000
 

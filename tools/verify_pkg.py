@@ -39,8 +39,8 @@ with tempfile.TemporaryDirectory() as scratch:
         if fmt == 0x204:
             pos = data_start + data_off
             values[key] = sfo[pos:pos + length].rstrip(b"\0").decode()
-    for key, expected in {"CATEGORY": "AT", "TITLE": "JellyFin [PS]",
-                          "TITLE_ID": "JFPS30000", "APP_VER": "03.60"}.items():
+    for key, expected in {"CATEGORY": "HG", "TITLE": "Jellyfin PS3",
+                          "TITLE_ID": "JFPS30000", "APP_VER": "03.70"}.items():
         require(values.get(key) == expected, f"Unexpected {key}: {values.get(key)}")
     require((extracted / "USRDIR/EBOOT.BIN").read_bytes()[:4] == b"SCE\0",
             "Executable is not a SELF")
@@ -74,4 +74,4 @@ for suffix in (".pkg", ".gnpdrm.pkg"):
     require(data[0x30:0x60].rstrip(b"\0").decode() == CONTENT_ID,
             f"Incorrect content ID: {path.name}")
     print(f"{hashlib.sha256(data).hexdigest()}  {path.name}")
-print("PKG payloads match staging; TV category, version, executable, themes and subtitle fonts verified.")
+print("PKG payloads match staging; Game category, version, executable, themes and subtitle fonts verified.")

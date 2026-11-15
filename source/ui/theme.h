@@ -31,7 +31,6 @@
 
 #define THEME_BUILTIN_COUNT 2    /* 0 = XMB wave, 1 = Golden Age */
 #define THEME_MAX_ENTRIES   16   /* built-ins + files, the theme picker's cap */
-#define THEME_DEFAULT_NAME  "Deep Ocean"   /* used until a theme is chosen */
 
 typedef struct {
     /* colours — 0xRRGGBB, the renderer owns alpha */

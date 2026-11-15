@@ -1,18 +1,18 @@
 <div align="center">
-  <img src="docs/brand/jellyfin-ps3-mark.png" alt="JellyFin [PS]" width="150" height="150">
+  <img src="docs/brand/jellyfin-ps3-mark.png" alt="Jellyfin PS3" width="150" height="150">
 
-  <h1>JellyFin [PS]</h1>
+  <h1>Jellyfin PS3</h1>
 
   A Jellyfin homebrew application for the PlayStation 3.
 
   <p>
-    <a href="https://github.com/jw-notes/JellyFin-PS3/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jw-notes/JellyFin-PS3?label=release&color=00a4dc"></a>
+    <a href="https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/vortigauntlet/JellyFin-PS3-LosslessAudio?label=release&color=00a4dc"></a>
     <img alt="Platform" src="https://img.shields.io/badge/PS3-Evilnat%20CFW%204.93-003791">
     <img alt="Jellyfin" src="https://img.shields.io/badge/Jellyfin-10.11%20%7C%2012-aa5cc3">
     <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-GPLv3-blue"></a>
   </p>
 
-  <b><a href="https://github.com/jw-notes/JellyFin-PS3/releases/latest">Download</a></b> ·
+  <b><a href="https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/releases/latest">Download</a></b> ·
   <a href="docs/MANUAL.md">Manual</a> ·
   <a href="CHANGELOG.md">What's changed</a> ·
   <a href="CREDITS.md">Credits</a>
@@ -21,21 +21,22 @@
 <br>
 
 <p align="center">
-  <img src="docs/screenshots/3.3.6/home.png" alt="The Classic home screen" width="100%">
+  <img src="docs/screenshots/3.1/01-home-next-up.png" alt="The XMB home screen" width="100%">
 </p>
 
 Watch your Jellyfin films, shows, music and Live TV on a PS3, with hardware
-H.264 decoding up to 1080p and lossless surround sound. Browse in the
-**Classic** layout, laid out like Jellyfin in a web browser, or switch to the
-**XMB** layout, which looks and feels like the console's own menu.
+H.264 decoding up to 1080p and lossless surround sound. It opens in the
+**XMB** layout, which looks and feels like the console's own menu, over the
+audio-reactive JellyWave; the **Classic** layout, laid out like Jellyfin in a
+web browser, is one setting away (Settings → Display → Layout).
 
-This is my continuation of
-[vortigauntlet's LosslessAudio fork](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio),
-which itself started from [MontyMcK's JellyFin-PS3](https://github.com/MontyMcK/JellyFin-PS3).
-All of their work is still here. Before making this version public I fixed
-vortigauntlet's 3.2.3, which froze on a real console and ran out of memory at
-1080p, with much of that work written by hand, and I've kept building on it
-since. See the [changelog](CHANGELOG.md) for everything that changed.
+This is vortigauntlet's LosslessAudio fork, which started from
+[MontyMcK's JellyFin-PS3](https://github.com/MontyMcK/JellyFin-PS3). From 3.7.0
+it includes everything [jw-notes](https://github.com/jw-notes) built on top of
+3.2.3 in [JellyFin [PS]](https://github.com/jw-notes/JellyFin-PS3), releases 3.3
+to 3.6: the Classic layout, in-app updates, per-user sign-in, Live TV and
+playback fixes, chapters, MP4 and Dolby Digital Plus from USB, and a good deal
+more. See the [changelog](CHANGELOG.md) for who did what.
 
 ---
 
@@ -95,9 +96,9 @@ since. See the [changelog](CHANGELOG.md) for everything that changed.
 **You need:** a PS3 running **custom firmware** and a **Jellyfin 10.11 or 12**
 server the console can reach on your network. Tested on **Evilnat CFW 4.93**.
 
-1. Download **`JellyFin-PS3.pkg`** from the [latest release](https://github.com/jw-notes/JellyFin-PS3/releases/latest).
+1. Download **`JellyFin-PS3.pkg`** from the [latest release](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/releases/latest).
 2. Copy it to the root of a USB stick, or to `/dev_hdd0/packages/` over FTP.
-3. Install it from **Package Manager**. It appears under **TV / Video Services**.
+3. Install it from **Package Manager**. It appears at the top of the **Game** column.
 4. Open it, pick your server, and sign in. With Quick Connect on (Jellyfin
    Dashboard → General), press `X` and approve the code on another device.
 
@@ -220,6 +221,8 @@ screenshots and how releases are made.
 ## Credits
 
 - **vortigauntlet**: lossless audio, the XMB interface, JellyWave and most of the app
+- **[jw-notes](https://github.com/jw-notes)**: [JellyFin [PS]](https://github.com/jw-notes/JellyFin-PS3)
+  3.3 to 3.6, merged here in 3.7.0. Based on JellyFin [PS] for PS3 by jw-notes.
 - **MontyMcK**: the original JellyFin-PS3
 - **Ethan Hammer**, **Lucian** and **orbisai0security** for their contributions
 - [Movian](https://github.com/andoma/showtime), FFmpeg, liba52, libdca, minimp3, stb,
@@ -229,10 +232,12 @@ Every library, font and icon set, with its licence, is listed in [CREDITS.md](CR
 
 ## Licence
 
-GPLv3, see [LICENSE](LICENSE). Copyright (C) 2026 vortigauntlet and MontyMcK;
-changes since 3.2.3 copyright (C) 2026 jw-notes, GPL-3.0-or-later with the
-attribution terms in [NOTICE](NOTICE): keep the notices, credit
+GPLv3, see [LICENSE](LICENSE). Copyright (C) 2026 vortigauntlet and MontyMcK.
+The 3.3 to 3.6 changes are copyright (C) 2026 jw-notes, GPL-3.0-or-later with
+the attribution terms in [NOTICE](NOTICE): keep the notices, credit
 "JellyFin [PS] for PS3 by jw-notes", and mark modified versions as changed.
+This version is such a modified version, changed from JellyFin [PS] 3.6.0 on
+2026-11-15.
 
-<sub>JellyFin [PS] is an independent project and is not affiliated with Jellyfin or Sony.
+<sub>Jellyfin PS3 is an independent project and is not affiliated with Jellyfin or Sony.
 PlayStation is a trademark of Sony Interactive Entertainment.</sub>

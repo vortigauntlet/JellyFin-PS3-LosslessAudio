@@ -1,3 +1,20 @@
+Jellyfin PS3 (JellyFin-PS3-LosslessAudio)
+Copyright (C) 2026 vortigauntlet <https://github.com/vortigauntlet>
+https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio
+
+From version 3.7.0 this is a modified version of JellyFin [PS] for PS3 3.6.0
+by jw-notes, changed on 2026-11-15 (see CHANGELOG.md, 3.7.0, for what was
+changed). It is released under the GNU General Public License, version 3 or
+(at your option) any later version; see LICENSE.
+
+    Based on JellyFin [PS] for PS3 by jw-notes
+    https://github.com/jw-notes/JellyFin-PS3
+
+The notice of JellyFin [PS] for PS3 follows, unchanged. Its additional terms
+cover the material jw-notes wrote and still apply to it here.
+
+======================================================================
+
 JellyFin [PS] for PS3
 Copyright (C) 2026 jw-notes <https://github.com/jw-notes>
 https://github.com/jw-notes/JellyFin-PS3

@@ -495,12 +495,11 @@ void theme_load_setting(void) {
         fclose(f);
     }
 
-    // No saved choice: Deep Ocean (themes/jw-notes, shipped in USRDIR/themes).
-    // Not saved, so a theme the user picks always wins; if the file is not
-    // there, the static initialiser's built-in 0 (XMB wave) stands.
+    // No saved choice: the static initialiser already has built-in 0 live.
     if (!s_wanted[0]) {
-        snprintf(s_wanted, sizeof s_wanted, "%s", THEME_DEFAULT_NAME);
-        crash_log("theme: no saved choice, default Deep Ocean");
+        crash_log("theme: default (XMB wave)");
+        plog("theme: no saved choice, using built-in 0 (XMB wave)");
+        return;
     }
 
     ThemeEntry entries[THEME_MAX_ENTRIES];

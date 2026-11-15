@@ -151,7 +151,7 @@ static bool store_write(bool signed_in, const char *dev) {
     else if (s_borrowed && g_username[0]) snprintf(sub, sizeof sub, TR("Signed in as %s (shared)"), g_username);
     else                                  snprintf(sub, sizeof sub, "%s", TR("Not signed in"));
     snprintf(detail, sizeof detail, "%s\n%s\n\n%s", TR("Your Jellyfin sign-in for this PS3 user."),
-             g_server, TR("Developed by jw-notes, based on JellyFin-PS3 by vortigauntlet."));
+             g_server, TR("By vortigauntlet. Based on JellyFin [PS] by jw-notes."));
     static char prefs[16 * 1024];
     const size_t prefs_len = user_prefs_bundle(prefs, sizeof prefs);
     if (login_store_save(text, prefs_len ? prefs : NULL, prefs_len, sub, detail)) return true;

@@ -24,6 +24,11 @@ struct Line { Kind kind; const char *a; const char *b; };   // b: right column (
 // Updates: the last releases, newest first, from CHANGELOG.md in short.
 // Add the new release at the top with each one.
 const Line k_updates[] = {
+    { K_VER,  "3.7.0", NULL },
+    { K_ITEM, TRN("Everything from JellyFin [PS] 3.3 to 3.6 by jw-notes, in the XMB interface."), NULL },
+    { K_ITEM, TRN("XMB is the default layout again; Classic is under Settings, Display, Layout."), NULL },
+    { K_ITEM, TRN("The XMB Wave theme and the poster screensaver are the defaults again."), NULL },
+    { K_ITEM, TRN("Updates come from vortigauntlet's releases."), NULL },
     { K_VER,  "3.6.0", NULL },
     { K_ITEM, TRN("Fixed episodes ending minutes early, and the sound drifting after a seek."), NULL },
     { K_ITEM, TRN("Fixed a freeze when leaving a file's page on a USB drive."), NULL },
@@ -58,8 +63,6 @@ const Line k_updates[] = {
     { K_VER,  "3.4.1", NULL },
     { K_ITEM, TRN("Cast members without a photo get a silhouette."), NULL },
     { K_ITEM, TRN("The XMB cast scrolls, and XMB Live TV is redesigned."), NULL },
-    { K_VER,  "3.4.0", NULL },
-    { K_ITEM, TRN("The app is renamed JellyFin [PS]."), NULL },
     { K_VER,  "3.3.9", NULL },
     { K_ITEM, TRN("Films keep their network connection over Wi-Fi."), NULL },
     { K_ITEM, TRN("Classic details page redesigned, with a scrolling cast."), NULL },
@@ -71,15 +74,17 @@ const Line k_updates[] = {
     { K_ITEM, TRN("Live TV gets genre tabs, a channel grid and remote-style controls."), NULL },
     { K_GAP,  NULL, NULL },
     { K_TEXT, TRN("Every release in full:"), NULL },
-    { K_TEXT, "github.com/jw-notes/JellyFin-PS3/releases", NULL },
+    { K_TEXT, "github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/releases", NULL },
 };
 
 // Proper names are not translated; headings and sentences are.
 const Line k_credits[] = {
     { K_HEAD, TRN("Made by"), NULL },
-    { K_TEXT, "Copyright (C) 2026 jw-notes", NULL },
-    { K_NAME, "jw-notes", "JellyFin [PS]" },
+    { K_TEXT, "Copyright (C) 2026 vortigauntlet, jw-notes, MontyMcK", NULL },
     { K_NAME, "vortigauntlet", "JellyFin-PS3-LosslessAudio" },
+    { K_NAME, "jw-notes", "JellyFin [PS], 3.3 to 3.6" },
+    { K_TEXT, "Based on JellyFin [PS] for PS3 by jw-notes", NULL },
+    { K_TEXT, "github.com/jw-notes/JellyFin-PS3", NULL },
     { K_NAME, "MontyMcK", "JellyFin-PS3, the original" },
     { K_TEXT, TRN("With contributions from Ethan Hammer, Lucian, orbisai0security and others."), NULL },
     { K_GAP, NULL, NULL },
@@ -91,10 +96,10 @@ const Line k_credits[] = {
 
 const Line k_licences[] = {
     { K_HEAD, TRN("License"), NULL },
-    { K_TEXT, TRN("JellyFin [PS] is free software under the GNU GPL, version 3 or later."), NULL },
+    { K_TEXT, TRN("Jellyfin PS3 is free software under the GNU GPL, version 3 or later."), NULL },
     { K_TEXT, TRN("It comes with no warranty. Each component keeps its own licence."), NULL },
     { K_TEXT, TRN("Source code and the full licence texts:"), NULL },
-    { K_TEXT, "github.com/jw-notes/JellyFin-PS3", NULL },
+    { K_TEXT, "github.com/vortigauntlet/JellyFin-PS3-LosslessAudio", NULL },
     { K_TEXT, TRN("Additional attribution terms are in the NOTICE file."), NULL },
     { K_GAP, NULL, NULL },
     { K_HEAD, TRN("Open-source software"), NULL },
@@ -194,7 +199,7 @@ void draw_about(int sec, int top) {
     drawRect(0, 0, (u32)W, (u32)(list_top - UIS_H(15)), XMB_BG);
     drawRect((u32)x0, (u32)(list_top - UIS_H(16)), (u32)col_w, 1, XMB_HAIRLINE);
     {
-        const char *t = "JellyFin [PS]";
+        const char *t = "Jellyfin PS3";
         const float px = UIS_TF(32.0f);
         drawTTF((u32)((W - ttf_text_width(t, px, true)) / 2), (u32)y_title, t, px, XMB_TEXT, true);
         char v[64];

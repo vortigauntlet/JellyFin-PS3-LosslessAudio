@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <sfo>
 	<value name="APP_VER" type="string">
-		03.60
+		03.70
 	</value>
 	<value name="ATTRIBUTE" type="integer">
 		0
@@ -10,10 +10,13 @@
 		1
 	</value>
 	<value name="CATEGORY" type="string">
-		AT
+		HG
+	</value>
+	<value name="ITEM_PRIORITY" type="integer">
+		2147483647
 	</value>
 	<value name="LICENSE" type="string">
-		Copyright (C) 2026 jw-notes. This application was created with the official non-official SDK called psl1ght, for more information visit http://www.psl1ght.com/ . This is in no way associated with Sony Computer Entertainment Inc., please do not contact them for help, they will not be able to provide it.
+		Copyright (C) 2026 vortigauntlet, jw-notes and MontyMcK. This application was created with the official non-official SDK called psl1ght, for more information visit http://www.psl1ght.com/ . This is in no way associated with Sony Computer Entertainment Inc., please do not contact them for help, they will not be able to provide it.
 	</value>
 	<value name="PARENTAL_LEVEL" type="integer">
 		0
@@ -28,7 +31,7 @@
 		279
 	</value>
 	<value name="TITLE" type="string">
-		JellyFin [PS]
+		Jellyfin PS3
 	</value>
 	<value name="TITLE_ID" type="string">
 		JFPS30000

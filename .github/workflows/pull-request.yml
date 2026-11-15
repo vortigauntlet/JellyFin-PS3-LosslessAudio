@@ -8,36 +8,6 @@ permissions:
   contents: read
 
 jobs:
-  commits:
-    name: Commits are by people
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: No AI or bot authors or co-authors
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          bad=0
-          for c in $(git rev-list "$BASE..$HEAD"); do
-            who=$(git log -1 --format='%an <%ae>' "$c")
-            if echo "$who" | grep -qiE '\[bot\]|noreply@anthropic\.com|copilot|openai|cursor'; then
-              echo "::error::$(git log -1 --format=%h "$c") is authored by $who"
-              bad=1
-            fi
-            if git log -1 --format=%B "$c" | grep -iE '^co-authored-by:.*(anthropic|claude|copilot|openai|chatgpt|gemini|cursor|\[bot\])'; then
-              echo "::error::$(git log -1 --format=%h "$c") has an AI or bot Co-authored-by line"
-              bad=1
-            fi
-          done
-          if [ "$bad" = 1 ]; then
-            echo "Please rewrite these commits under your own name, without AI or bot co-author lines (see CONTRIBUTING.md)."
-            exit 1
-          fi
-          echo "All commits are authored by people."
-
   translations:
     name: Translations complete
     runs-on: ubuntu-latest

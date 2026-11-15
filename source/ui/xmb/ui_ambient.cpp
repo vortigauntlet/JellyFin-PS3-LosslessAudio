@@ -66,7 +66,7 @@ static int        s_last_phase = AMB_OFF;
 static amb_frame  s_f;
 static bool       s_art_full = false;  // this frame drew artwork mode (text follows suit)
 
-static int                s_mode = AMB_MODE_ARTWORK;    // until one is chosen
+static int                s_mode = AMB_MODE_CLASSIC;    // until one is chosen
 static unsigned long long s_idle_cfg_us = 0;   // the Screensaver Delay
 
 static const int k_delays[] = { 30, 60, 120, 180, 240, 300 };   // seconds

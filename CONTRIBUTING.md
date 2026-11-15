@@ -1,11 +1,11 @@
-# Contributing to JellyFin [PS]
+# Contributing to Jellyfin PS3
 
 Thanks for wanting to help. Bug reports, fixes, translations and new features
 are all welcome.
 
 ## Reporting a bug
 
-[Open an issue](https://github.com/jw-notes/JellyFin-PS3/issues) and include:
+[Open an issue](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/issues) and include:
 
 - the app version (Settings → System → About) and your console's firmware;
 - your Jellyfin server version, and whether the PS3 is on Wi-Fi or a cable;
@@ -30,11 +30,8 @@ into a single commit when merged, credited to you.
 
 ## The rules
 
-- **Commits are yours.** Write them under your own name. Don't add
-  `Co-authored-by` lines for AI tools or bots, and don't open pull requests
-  from bot accounts: the contributors list is for the people who did the work.
-  You're welcome to use whatever tools help you, as long as you've read,
-  understood and tested what you submit.
+- **Understand what you submit.** Use whatever tools help you, as long as
+  you have read, understood and tested the change.
 - **New on-screen text needs translations.** Every string is in English in the
   source and translated into Japanese, Brazilian Portuguese, German, French and
   Spanish in `source/i18n/catalog/`. Run `python tools/i18n.py gen` and

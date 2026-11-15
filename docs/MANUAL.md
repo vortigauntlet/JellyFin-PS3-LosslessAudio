@@ -1,4 +1,4 @@
-# JellyFin [PS] manual
+# Jellyfin PS3 manual
 
 Everything about settings, sound, controls and how the app works. Most of it was
 written by vortigauntlet for the LosslessAudio fork and still applies. For what
@@ -91,10 +91,10 @@ All taken on a real PS3 at 1920×1080. More in the
 ## What it does
 
 **Interface**
-- **Two layouts** (Settings → Display → Layout). **Classic**, the default, lays
+- **Two layouts** (Settings → Display → Layout). **Classic** lays
   Home out like Jellyfin in a web browser: rows of posters under a Home / Search /
   Settings header, with full-width poster grids for each library.
-- **XMB**: categories sit along a row like the PS3's own menu; press `Down` to
+- **XMB**, the default: categories sit along a row like the PS3's own menu; press `Down` to
   step into one and `O` to step back out. Every category uses the same depth
   model, with a cold-boot animation, XMB menu sounds and left-stick navigation.
 - **JellyWave**, a translucent take on the XMB wave, drawn on the GPU behind
@@ -271,7 +271,7 @@ Notes and limitations:
 
 ## Install
 
-**[⬇ JellyFin-PS3.pkg — latest release](https://github.com/jw-notes/JellyFin-PS3/releases/latest)**
+**[⬇ JellyFin-PS3.pkg — latest release](https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/releases/latest)**
 
 Then either:
 
@@ -285,7 +285,7 @@ the app and are kept.
 
 **PS3 users:** each user on the console keeps their own sign-in and settings
 (theme, layout, language, quality, subtitles, Live TV tabs and so on) as PS3
-save data, shown in Game → Saved Data Utility as JellyFin [PS] with the account
+save data, shown in Game → Saved Data Utility as Jellyfin PS3 with the account
 it is signed in to. Deleting that save signs the user out. Screen size, 1080p,
 Audio Output, 24 Hz, the download location and the server's MAC address are
 the console's, shared by everyone. **Settings → Account & Server → Share Sign-in** lends
@@ -666,7 +666,8 @@ JellyFin PS3 is free software licensed under the **GNU General Public License v3
 
 Copyright (C) 2026 vortigauntlet
 Copyright (C) 2026 MontyMcK (the original JellyFin-PS3)
-Modifications copyright (C) 2026 jw-notes (see [CHANGELOG.md](../CHANGELOG.md))
+Modifications copyright (C) 2026 jw-notes (JellyFin [PS] 3.3 to 3.6; see [CHANGELOG.md](../CHANGELOG.md)
+and the attribution terms in [NOTICE](../NOTICE))
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A

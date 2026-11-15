@@ -2,7 +2,7 @@
 // A PS3 user's own data kept as PS3 save data, the way the console's own apps
 // keep theirs: the system files a save under the signed-in PS3 user's folder,
 // so every PS3 user has their own without the app knowing who is signed in.
-// It shows in Game > Saved Data Utility as "JellyFin [PS]".
+// It shows in Game > Saved Data Utility as "Jellyfin PS3".
 //
 // Two files: LOGIN.TXT, the sign-in (server, username, token, user id and
 // device id, one to a line), and PREFS.DAT, the user's settings
