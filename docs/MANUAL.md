@@ -383,6 +383,14 @@ it off. The player bar shows the show on now and the one after it. A channel who
 picture stops is reconnected by itself: after 6 seconds, or 2.5 if the sound is
 still playing (an ad break), at most twice a minute.
 
+**Tunarr channels** play straight from [Tunarr](https://github.com/chrisbenincasa/tunarr)
+instead of through the server, when Tunarr runs on the server's computer (port
+8000) and Jellyfin has it as a tuner. The picture is encoded once instead of
+twice and channels change quicker; the guide still comes from Jellyfin. Tunarr's
+transcode settings must give H.264 with AAC or AC-3 sound. A channel Tunarr cannot
+serve plays through the server as before. Settings → Live TV → **Tunarr Channels**
+turns it off. [tunarr-direct.md](tunarr-direct.md) has the details.
+
 A live channel can't be paused, so the bar has no Play / Pause. While watching,
 `L1`/`R1` change channel and the bar names the next one; `Up`/`Down`
 change the volume, and `Left`/`Right` or the left stick move around the player bar.

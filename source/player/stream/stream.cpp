@@ -397,10 +397,15 @@ static void set_err(const char *fmt, ...) {
 static unsigned s_hdr_deadline_secs = 0;
 void stream_set_header_deadline(unsigned secs) { s_hdr_deadline_secs = secs; }
 
+static bool s_no_token = false;
+void stream_set_no_token(void) { s_no_token = true; }
+
 int stream_open(const char *url) {
     const u64 hdr_deadline_us = s_hdr_deadline_secs
         ? (u64)s_hdr_deadline_secs * 1000000ULL : STREAM_HDR_DEADLINE_US;
     s_hdr_deadline_secs = 0;
+    const bool send_token = !s_no_token && g_token[0];
+    s_no_token = false;
     file_close_stream();
     const char *p = url;
     if (strncmp(p, "https://", 8) == 0) {
@@ -495,7 +500,7 @@ int stream_open(const char *url) {
     }
 
     char auth[400];
-    if (g_token[0])
+    if (send_token)
         snprintf(auth, sizeof(auth),
             "MediaBrowser Client=\"PS3\", Device=\"PS3\","
             " DeviceId=\"%s\", Version=\"0.1\", Token=\"%s\"",

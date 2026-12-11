@@ -7,6 +7,17 @@ Releases up to 3.2.3 and from 3.7.0 are vortigauntlet's. Releases 3.3.0 to
 which continued from 3.2.3; their notes are kept below as jw-notes wrote them,
 and 3.7.0 merges that work back in.
 
+## Unreleased
+
+- **Tunarr channels play straight from Tunarr.** A Live TV channel that Tunarr
+  makes is opened on Tunarr itself, not through a second encode on the server:
+  better picture, less work for the server's computer and quicker channel
+  changes. The channel list and the guide still come from Jellyfin, and a channel
+  Tunarr cannot serve falls back to the server. Settings → Live TV → **Tunarr
+  Channels** (on by default). See [docs/tunarr-direct.md](docs/tunarr-direct.md).
+- **Switching on a channel shows its banner** (number, name and what's on), as
+  changing channel already did.
+
 ## 3.7.0
 
 Released 2026-11-15. A modified version of JellyFin [PS] 3.6.0 by jw-notes

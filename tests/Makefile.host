@@ -70,7 +70,7 @@ all: test_livetv_quality test_classic_library test_release_version test_login_os
      test_wave_cam test_wave_light test_wave_gel test_spine test_depth test_facts test_stream_budget \
      test_experience test_json_unescape test_boot_seq \
      test_wave_nav test_daynight test_canyon test_display_mode test_wave_look test_wave_drop test_offline test_stream_request test_jbuf_order \
-     test_settings_model test_settings_model_nostats test_userdata test_livetv test_server_discovery test_rx_gap test_home_order test_rtl_text test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume test_mohasi_fs test_lfs_path test_lfs test_h264_sps test_mkv_demux test_mkv_ts test_mp4_demux test_local_sidecar test_local_probe test_local_play test_local_names test_local_resume test_resample test_aac test_flac test_lossless test_sub_conv test_local_subs test_local_tags test_local_audio test_local_music test_music_engine test_i18n test_i18n_text test_line_break test_clock_fmt
+     test_settings_model test_settings_model_nostats test_userdata test_livetv test_tunarr test_server_discovery test_rx_gap test_home_order test_rtl_text test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume test_mohasi_fs test_lfs_path test_lfs test_h264_sps test_mkv_demux test_mkv_ts test_mp4_demux test_local_sidecar test_local_probe test_local_play test_local_names test_local_resume test_resample test_aac test_flac test_lossless test_sub_conv test_local_subs test_local_tags test_local_audio test_local_music test_music_engine test_i18n test_i18n_text test_line_break test_clock_fmt
 
 test_release_version: test_release_version.cpp ../source/net/release_version.h ../source/net/update_check.h
 	$(CXX) $(CXXFLAGS) -Wextra -o $@ test_release_version.cpp
@@ -226,6 +226,12 @@ test_chapters: test_chapters.cpp ../source/api/chapters.cpp ../source/api/chapte
 	$(CXX) $(CXXFLAGS) -Wextra -I../source/api -o $@ test_chapters.cpp ../source/api/chapters.cpp
 
 # Live TV, the viewer's own arrangement: hidden categories, recents, the pages offered.
+# Tunarr direct play: lineup.json reading and channel matching
+# (against fixtures/tunarr_lineup.json) and the address rules.
+test_tunarr: test_tunarr.cpp ../source/api/tunarr.cpp ../source/api/tunarr.h \
+             ../source/api/json_lite.h fixtures/tunarr_lineup.json
+	$(CXX) $(CXXFLAGS) -Wextra -I../source/api -o $@ test_tunarr.cpp ../source/api/tunarr.cpp
+
 test_livetv_prefs: test_livetv_prefs.cpp ../source/api/livetv_prefs.c ../source/api/livetv_prefs.h
 	$(CC) $(CFLAGS) -Wextra -I../source/api -c -o livetv_prefs_t.o ../source/api/livetv_prefs.c
 	$(CXX) $(CXXFLAGS) -Wextra -I../source/api -o $@ test_livetv_prefs.cpp livetv_prefs_t.o
@@ -660,6 +666,7 @@ check: all tones51.ac3 tones51.spdif tones51.dts tones51.thd tones51.thd.ref ton
 	./test_settings_model_nostats
 	./test_userdata
 	./test_livetv
+	./test_tunarr
 	./test_server_discovery
 	./test_rx_gap
 	./test_home_order
@@ -722,7 +729,7 @@ clean:
 	      test_wave_audio test_wave_motion test_wave_render_map \
 	      test_wave_cam test_wave_light test_wave_gel test_spine test_depth test_facts test_stream_budget test_experience test_json_unescape test_boot_seq test_display_mode \
 	      test_offline test_stream_request track_codec_host.o \
-	      test_settings_model test_settings_model_nostats test_userdata test_livetv test_server_discovery test_rx_gap test_home_order test_rtl_text test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume \
+	      test_settings_model test_settings_model_nostats test_userdata test_livetv test_tunarr test_server_discovery test_rx_gap test_home_order test_rtl_text test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume \
 	      test_mohasi_fs test_mohasi_fs_be test_lfs_path \
 	      tones51.ac3 tones51.dts tones51.thd tones51.thd.ref test_mp4_demux test_local_sidecar $(MP4_FIXTURES)
 

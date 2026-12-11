@@ -63,6 +63,7 @@
 #include "livetv_list.h"  // Live TV: the channel list, for channel up/down
 #include "live_buffer.h"
 #include "live_watch.h"   // Live TV: when to ask for a fresh stream
+#include "api_tunarr.h"   // Live TV: Tunarr channels played without Jellyfin
 #include "http.h"         // a channel PlaybackInfo may take longer than 24 s
 
 extern void crash_log(const char *msg);
@@ -916,6 +917,13 @@ void show_player_run(const JFItem *item, u32 resume_secs,
     jf_chapters_reset();                // the last film's chapters are not this one's
     ps.local     = local;
     ps.live      = live;
+    if (live) {
+        // Its number, for finding it in Tunarr's lineup (player_tunarr_resolve).
+        JFChannel ch;
+        const int at = xmb_livetv_index_of(item->id);
+        if (at >= 0 && xmb_livetv_get(at, &ch))
+            snprintf(ps.live_number, sizeof ps.live_number, "%s", ch.number);
+    }
     ps.has_next  = have_next;
     ps.has_prev  = have_prev;
     snprintf(ps.next_name, sizeof ps.next_name, "%s", have_next ? s_nav_next_name : "");
@@ -977,10 +985,10 @@ void show_player_run(const JFItem *item, u32 resume_secs,
     {
         static struct {
             const JFItem *item; const char *msid; PlayerState *ps;
-            volatile bool done; bool ok;
+            volatile bool done; bool ok; bool tunarr;
         } pi;
         pi.item = item; pi.msid = media_source_id; pi.ps = &ps;
-        pi.done = false; pi.ok = false;
+        pi.done = false; pi.ok = false; pi.tunarr = false;
         __sync_synchronize();
         sys_ppu_thread_t tid;
         static char tname[] = "jf_pbinfo";
@@ -989,7 +997,10 @@ void show_player_run(const JFItem *item, u32 resume_secs,
             sysThreadCreate(&tid, [](void *a) {
                 auto *p = (decltype(pi) *)a;
                 http_cancel_arm();
-                p->ok = jellyfin_get_playback_info(p->item->id, p->msid, p->ps->session_id,
+                // A Tunarr channel opens on Tunarr, with no server session.
+                p->tunarr = p->ps->live && player_tunarr_resolve(p->ps);
+                p->ok = p->tunarr ||
+                        jellyfin_get_playback_info(p->item->id, p->msid, p->ps->session_id,
                                                    sizeof(p->ps->session_id), &p->ps->total_secs,
                                                    NULL, &p->ps->source, true);
                 http_cancel_disarm();
@@ -1022,10 +1033,13 @@ void show_player_run(const JFItem *item, u32 resume_secs,
                      (unsigned long long)((timing_get_us() - t0) / 1000));
             plog(b);
         } else {
-            pi.ok = jellyfin_get_playback_info(item->id, media_source_id, ps.session_id,
+            pi.tunarr = live && player_tunarr_resolve(&ps);
+            pi.ok = pi.tunarr ||
+                    jellyfin_get_playback_info(item->id, media_source_id, ps.session_id,
                                                sizeof(ps.session_id), &ps.total_secs,
                                                NULL, &ps.source, true);
         }
+        if (pi.tunarr) plog("live: through Tunarr");
         if (live) http_set_first_byte_secs(0);
         if (gave_up) {
             // The server may have opened the channel after all; close it.
@@ -1135,7 +1149,8 @@ void show_player_run(const JFItem *item, u32 resume_secs,
         // weight decides, by the same thresholds as a stream (Stage 2).
         dl_playback_begin_local(local->plan.light);
     } else {
-    build_stream_url(url, sizeof(url), &ps, (u64)resume_secs * 10000000ULL);
+    if (ps.tunarr_url[0]) snprintf(url, sizeof url, "%s", ps.tunarr_url);
+    else build_stream_url(url, sizeof(url), &ps, (u64)resume_secs * 10000000ULL);
     plog_url("url", url);
 
     // Offline downloads give this stream the network: they stop outright,
@@ -1223,8 +1238,33 @@ void show_player_run(const JFItem *item, u32 resume_secs,
     video_set_audio_pid(0);
     video_set_pts_origin_us(0);
     adec_set_pts_origin_us(0);
+    if (ps.tunarr_url[0]) stream_set_no_token();
     ps.sock = local ? (player_local_open(&ps, (u64)resume_secs * 1000000ULL) ? ps.sock : -1)
                     : stream_open(url);
+    // Tunarr would not give the channel a stream: ask Jellyfin for it, which
+    // is how it played before (and the rest of this run keeps it there).
+    if (live && ps.sock < 0 && ps.tunarr_url[0] && !strstr(stream_last_error(), "Cancelled")) {
+        char b[160];
+        snprintf(b, sizeof b, "tunarr: stream refused (%.100s) -- through Jellyfin", stream_last_error());
+        plog(b);
+        tunarr_direct_failed(item->id);
+        ps.tunarr_url[0] = '\0';
+        http_set_first_byte_secs(60);
+        const bool opened = jellyfin_get_playback_info(item->id, media_source_id, ps.session_id,
+                                                       sizeof(ps.session_id), &ps.total_secs,
+                                                       NULL, &ps.source, true);
+        http_set_first_byte_secs(0);
+        if (opened && ps.source.id[0]) {
+            ps.total_secs = ps.source.runtime_secs = 0;
+            ps.tracks      = ps.source.tracks;
+            ps.have_tracks = true;
+            stream_select_initial(&ps.tracks, true, &ps.cur_audio, &ps.cur_sub);
+            build_stream_url(url, sizeof(url), &ps, 0);
+            plog_url("url", url);
+            stream_set_header_deadline(20);
+            ps.sock = stream_open(url);
+        }
+    }
     // The server can lose a channel it opened moments ago and answer the
     // stream with HTTP 500 (Jellyfin 10.11: "live stream not found").
     // Open the channel again, once, before giving up.  A refused copy has
@@ -1389,7 +1429,15 @@ void show_player_run(const JFItem *item, u32 resume_secs,
 
     // ---- Pre-fill: decode JBUF_PREFILL frames before display starts ----
     plog("jbuf: pre-fill start");
-    player_prefill(&ps, true, 0x7FFFFFFF);
+    // A Tunarr stream in a format the console cannot decode never yields a
+    // picture, and an unbounded fill would wait on it for good: stop after
+    // about 3.7 MB (seconds at any rate Tunarr sends) and let the stall
+    // watch reconnect, through Jellyfin.
+    player_prefill(&ps, true, ps.tunarr_url[0] ? 20000 : 0x7FFFFFFF);
+    if (ps.playing && ps.tunarr_url[0] && jbuf_count() == 0) {
+        plog("tunarr: no picture from the stream (not H.264?) -- through Jellyfin");
+        tunarr_direct_failed(item->id);
+    }
 
     if (!ps.playing) {
         lc_logf("show_player: RETURN to UI -- prefill ended playback (before 24p)");
@@ -1569,6 +1617,8 @@ void show_player_run(const JFItem *item, u32 resume_secs,
         ps.cur_sub     = -1;
         ps.sub_is_text = ps.sub_is_pgs = false;
         ps.live_no_copy = false;
+        snprintf(ps.live_number, sizeof ps.live_number, "%s", ch.number);
+        ps.tunarr_strikes = 0;
         hud_set_cc_active(false);
         live_ch = ch;
         s_live_next[0] = '\0';
@@ -1579,6 +1629,9 @@ void show_player_run(const JFItem *item, u32 resume_secs,
     u64       live_hud_us   = 0;
     LiveWatch live_w;
     live_watch_init(&live_w, timing_get_us());
+
+    // Switching on shows the channel's number and name, as a set did.
+    if (live) live_banner(&live_ch, live_utc);
 
     // ---- Main (display) loop ----
     while (running && ps.playing && !s_vdec_error) {
@@ -1813,6 +1866,12 @@ void show_player_run(const JFItem *item, u32 resume_secs,
             else if (ev != LIVE_EV_NONE) {
                 plog(ev == LIVE_EV_STALLED ? "live: the picture stopped" : "live: stream ended");
                 live_label = TR("Reconnecting");
+                // A Tunarr stream that keeps stopping (or one the console cannot
+                // decode, which never starts) goes through Jellyfin instead.
+                if (ps.tunarr_url[0] && ++ps.tunarr_strikes >= 2) {
+                    plog("tunarr: the stream stopped twice -- through Jellyfin");
+                    tunarr_direct_failed(item->id);
+                }
             }
             // The same channel asked for again and again is a stream that will
             // not stay up: stop rather than hammer the server.  A stall has its

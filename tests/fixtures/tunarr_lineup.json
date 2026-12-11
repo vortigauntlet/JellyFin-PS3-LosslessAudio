@@ -1,0 +1,12 @@
+[{"GuideNumber":"1","GuideName":"Saturday Mornings","URL":"http://192.168.0.20:8000/stream/channels/0b9e2c58-6a3c-4f63-9a8e-2f1d5f4a7c01.ts"},
+ {"GuideNumber":"2","GuideName":"Retro Sitcoms","URL":"http://192.168.0.20:8000/stream/channels/1c2d3e4f-5a6b-4c7d-8e9f-a0b1c2d3e4f5.ts"},
+ {"GuideNumber":"3","GuideName":"Late Night \"Horror\" {B-Movies}","URL":"http://192.168.0.20:8000/stream/channels/2d3e4f5a-6b7c-4d8e-9fa0-b1c2d3e4f5a6.ts"},
+ {"GuideNumber":"4","GuideName":"Café Classics","URL":"http://192.168.0.20:8000/stream/channels/3e4f5a6b-7c8d-4e9f-a0b1-c2d3e4f5a6b7.ts"},
+ {"GuideNumber":"5","GuideName":"Cartoons HD","URL":"http://192.168.0.20:8000/stream/channels/4f5a6b7c-8d9e-4fa0-b1c2-d3e4f5a6b7c8.ts"},
+ {"GuideNumber":"10","GuideName":"Movies","URL":"http://192.168.0.20:8000/stream/channels/5a6b7c8d-9e0f-4a1b-c2d3-e4f5a6b7c8d9.ts"},
+ {"GuideNumber":"11","GuideName":"Movies","URL":"http://192.168.0.20:8000/stream/channels/6b7c8d9e-0f1a-4b2c-d3e4-f5a6b7c8d9e0.ts"},
+ {"GuideNumber":"12","GuideName":"Music Videos","URL":"https://tunarr.example.org/stream/channels/7c8d9e0f-1a2b-4c3d-e4f5-a6b7c8d9e0f1.ts"},
+ {"GuideNumber":"13","GuideName":"Documentaries","URL":"http://tunarr.lan:8000/stream/channels/8d9e0f1a-2b3c-4d4e-f5a6-b7c8d9e0f1a2.ts"},
+ {"GuideNumber":"20","GuideName":"Sci-Fi","URL":"http://192.168.0.20:8000/stream/channels/9e0f1a2b-3c4d-4e5f-a6b7-c8d9e0f1a2b3.ts"},
+ {"GuideNumber":"21","GuideName":"Westerns","URL":"http://192.168.0.20:8000/stream/channels/af1a2b3c-4d5e-4f6a-b7c8-d9e0f1a2b3c4.ts"},
+ {"GuideNumber":"22","GuideName":"Game Shows","URL":"http://192.168.0.20:8000/stream/channels/b02b3c4d-5e6f-4a7b-c8d9-e0f1a2b3c4d5.ts"}]

@@ -24,6 +24,10 @@ void stream_set_wait_cb(stream_wait_fn cb);
 // channel that has not answered in 20 s is not going to.
 void stream_set_header_deadline(unsigned secs);
 
+// The NEXT stream_open() goes to a server that is not Jellyfin (a Tunarr
+// channel): it carries no access token.  Applies to one open only.
+void stream_set_no_token(void);
+
 // Open an HTTP connection to url and read the response headers.
 // Returns a connected socket fd on success, -1 on failure.
 int stream_open(const char *url);

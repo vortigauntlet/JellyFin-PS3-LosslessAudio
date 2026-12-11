@@ -37,6 +37,7 @@
 #include "trickplay.h"
 #include "dl_manager.h"   // offline downloads yield to playback
 #include "api_livetv.h"   // jf_livestream_close
+#include "api_tunarr.h"   // Live TV through Tunarr
 #include "stream_request.h"   // stream_select_initial
 #include "scrub_motion.h"
 
@@ -187,6 +188,25 @@ HudAction player_seek_input_update(PlayerState *ps, HudAction act) {
 }
 
 // -------------------------------------------------------
+// Live TV through Tunarr
+// -------------------------------------------------------
+
+bool player_tunarr_resolve(PlayerState *ps) {
+    ps->tunarr_url[0] = '\0';
+    if (!ps->live || ps->local) return false;
+    if (!tunarr_direct_url(ps->item->id, ps->live_number, ps->item->name,
+                           ps->tunarr_url, sizeof ps->tunarr_url))
+        return false;
+    // No server session: Jellyfin is not streaming this channel.  The source
+    // keeps the channel's id so nothing downstream mistakes it for none.
+    memset(&ps->source, 0, sizeof ps->source);
+    snprintf(ps->source.id, sizeof ps->source.id, "%s", ps->item->id);
+    snprintf(ps->source.label, sizeof ps->source.label, "Tunarr");
+    ps->session_id[0] = '\0';
+    return true;
+}
+
+// -------------------------------------------------------
 // Execution — flush, stop transcode, reopen at the target
 // -------------------------------------------------------
 
@@ -315,7 +335,11 @@ bool player_execute_seek(PlayerState *ps) {
     // StartTimeTicks is silently ignored and the video restarts from
     // 0:00.  Mint a fresh PlaySessionId via PlaybackInfo so the server
     // spins up a brand-new transcode anchored at the seek target.
-    {
+    // A Tunarr channel is asked of Tunarr itself (tunarr.h); Jellyfin only
+    // when Tunarr has no stream for it.
+    const bool tunarr = ps->live && player_tunarr_resolve(ps);
+    if (tunarr) plog("live: through Tunarr");
+    else {
         char new_session[64] = "";
         JFMediaSource opened;
         const JFMediaSource *chosen = player_current_source(ps);
@@ -379,7 +403,8 @@ bool player_execute_seek(PlayerState *ps) {
         usleep(600000);
     }
     char surl[768];
-    build_stream_url(surl, sizeof(surl), ps, start_ticks);
+    if (tunarr) snprintf(surl, sizeof surl, "%s", ps->tunarr_url);
+    else        build_stream_url(surl, sizeof(surl), ps, start_ticks);
     plog_url("surl", surl);
     // A track change can turn a light stream heavy (an HD audio copy):
     // re-decide for offline downloads from the URL actually being opened.
@@ -400,6 +425,7 @@ bool player_execute_seek(PlayerState *ps) {
     for (int attempt = 0; ; attempt++) {
         stream_set_wait_cb(player_seek_wait);      // spinner + Circle while the server thinks
         if (ps->live) stream_set_header_deadline(20);
+        if (tunarr) stream_set_no_token();
         nsock = stream_open(surl);
         stream_set_wait_cb(NULL);
         const bool cancelled = nsock < 0 &&
@@ -431,6 +457,12 @@ bool player_execute_seek(PlayerState *ps) {
             ps->live_no_copy = true;
         }
         if (cancelled) ps->open_cancelled = true;
+        // Tunarr would not give this channel a stream (or one with no
+        // picture): the caller's next try goes through Jellyfin.
+        if (tunarr && !cancelled) {
+            tunarr_direct_failed(ps->item->id);
+            ps->tunarr_url[0] = '\0';
+        }
         if (cancelled || attempt + 1 >= max_tries || !running) {
             plog("playing=0 reason=seek_stream_open_failed");
             crash_log("sk_fail reopen");

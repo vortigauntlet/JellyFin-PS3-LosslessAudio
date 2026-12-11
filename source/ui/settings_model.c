@@ -46,6 +46,9 @@ static const setting_row k_rows[] = {
     { SET_ONNOW, SEC_LIVETV, TRN("On Now on Home"),
       TRN("A Home row of what's on Live TV now, from the server's guide.\n"
       "{X} plays the channel.")},
+    { SET_TUNARR, SEC_LIVETV, TRN("Tunarr Channels"),
+      TRN("Tunarr channels play straight from Tunarr, not re-encoded.\n"
+      "Needs H.264 with AAC or AC-3 in Tunarr. Off: all via the server.")},
     // ---- Audio
     { SET_AUDIO_OUT, SEC_AUDIO, TRN("Audio Output"),
       TRN("Stereo, 5.1 or 7.1 over HDMI. Dolby Digital sends the film's Dolby\n"

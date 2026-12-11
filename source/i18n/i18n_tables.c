@@ -9,9 +9,9 @@ extern const int i18n_n;
 extern const char *const i18n_keys[];
 extern const char *const *const i18n_text[LANG__COUNT];
 
-const int i18n_n = 692;
+const int i18n_n = 694;
 
-const char *const i18n_keys[692] = {
+const char *const i18n_keys[694] = {
     "  %s  %s free",
     "  (can't be decoded yet)",
     "%.1f MB",
@@ -619,6 +619,8 @@ const char *const i18n_keys[692] = {
     "Track %d of %d",
     "Tracks",
     "Try again",
+    "Tunarr Channels",
+    "Tunarr channels play straight from Tunarr, not re-encoded.\nNeeds H.264 with AAC or AC-3 in Tunarr. Off: all via the server.",
     "Type",
     "Type them on the keyboard",
     "UP NEXT",
@@ -706,7 +708,7 @@ const char *const i18n_keys[692] = {
     "\342\200\271  Back to Specials",
 };
 
-static const char *const i18n_text_ja[692] = {
+static const char *const i18n_text_ja[694] = {
     "  %s  %s \347\251\272\343\201\215",
     "  \357\274\210\343\201\276\343\201\240\343\203\207\343\202\263\343\203\274\343\203\211\343\201\247\343\201\215\343\201\276\343\201\233\343\202\223\357\274\211",
     "%.1f MB",
@@ -1314,6 +1316,8 @@ static const char *const i18n_text_ja[692] = {
     "%d / %d\346\233\262\347\233\256",
     "\343\203\210\343\203\251\343\203\203\343\202\257",
     "\345\206\215\350\251\246\350\241\214",
+    "Tunarr\343\203\201\343\203\243\343\203\263\343\203\215\343\203\253",
+    "Tunarr\343\201\256\343\203\201\343\203\243\343\203\263\343\203\215\343\203\253\343\202\222Tunarr\343\201\213\343\202\211\347\233\264\346\216\245\343\200\201\345\206\215\343\202\250\343\203\263\343\202\263\343\203\274\343\203\211\343\201\233\343\201\232\343\201\253\345\206\215\347\224\237\343\201\227\343\201\276\343\201\231\343\200\202\nTunarr\343\201\256\345\207\272\345\212\233\343\201\257H.264\343\201\250AAC\343\201\213AC-3\343\201\253\343\200\202\343\202\252\343\203\225\357\274\232\343\201\231\343\201\271\343\201\246\343\202\265\343\203\274\343\203\220\343\203\274\347\265\214\347\224\261\343\200\202",
     "\345\205\245\345\212\233",
     "\343\202\255\343\203\274\343\203\234\343\203\274\343\203\211\343\201\247\345\205\245\345\212\233",
     "\346\254\241\343\201\253\345\206\215\347\224\237",
@@ -1401,7 +1405,7 @@ static const char *const i18n_text_ja[692] = {
     "\342\200\271  \343\202\271\343\203\232\343\202\267\343\203\243\343\203\253\343\201\253\346\210\273\343\202\213",
 };
 
-static const char *const i18n_text_pt_BR[692] = {
+static const char *const i18n_text_pt_BR[694] = {
     "  %s  %s livres",
     "  (ainda n\303\243o pode ser decodificado)",
     "%.1f MB",
@@ -2009,6 +2013,8 @@ static const char *const i18n_text_pt_BR[692] = {
     "Faixa %d de %d",
     "Faixas",
     "Tentar novamente",
+    "Canais do Tunarr",
+    "Os canais do Tunarr v\303\252m direto do Tunarr, sem nova codifica\303\247\303\243o.\nUse H.264 com AAC ou AC-3 no Tunarr. Desligado: tudo pelo servidor.",
     "Digitar",
     "Digite no teclado",
     "A SEGUIR",
@@ -2096,7 +2102,7 @@ static const char *const i18n_text_pt_BR[692] = {
     "\342\200\271  Voltar aos especiais",
 };
 
-static const char *const i18n_text_de[692] = {
+static const char *const i18n_text_de[694] = {
     "  %s  %s frei",
     "  (kann noch nicht decodiert werden)",
     "%.1f MB",
@@ -2704,6 +2710,8 @@ static const char *const i18n_text_de[692] = {
     "Titel %d von %d",
     "Titel",
     "Erneut versuchen",
+    "Tunarr-Sender",
+    "Tunarr-Sender kommen direkt von Tunarr, ohne neue Kodierung.\nIn Tunarr H.264 mit AAC oder AC-3 w\303\244hlen. Aus: alles \303\274ber den Server.",
     "Eingeben",
     "\303\234ber die Tastatur eingeben",
     "ALS N\303\204CHSTES",
@@ -2791,7 +2799,7 @@ static const char *const i18n_text_de[692] = {
     "\342\200\271  Zur\303\274ck zu Specials",
 };
 
-static const char *const i18n_text_fr[692] = {
+static const char *const i18n_text_fr[694] = {
     "  %s  %s libres",
     "  (ne peut pas encore \303\252tre d\303\251cod\303\251)",
     "%.1f Mo",
@@ -3399,6 +3407,8 @@ static const char *const i18n_text_fr[692] = {
     "Piste %d sur %d",
     "Pistes",
     "R\303\251essayer",
+    "Cha\303\256nes Tunarr",
+    "Les cha\303\256nes Tunarr viennent directement de Tunarr, sans r\303\251encodage.\nR\303\251glez Tunarr sur H.264 avec AAC ou AC-3. D\303\251sactiv\303\251 : tout via le serveur.",
     "Saisir",
     "Les saisir au clavier",
     "\303\200 SUIVRE",
@@ -3486,7 +3496,7 @@ static const char *const i18n_text_fr[692] = {
     "\342\200\271  Retour aux sp\303\251ciaux",
 };
 
-static const char *const i18n_text_es[692] = {
+static const char *const i18n_text_es[694] = {
     "  %s  %s libres",
     "  (a\303\272n no se puede decodificar)",
     "%.1f MB",
@@ -4094,6 +4104,8 @@ static const char *const i18n_text_es[692] = {
     "Pista %d de %d",
     "Pistas",
     "Reintentar",
+    "Canales de Tunarr",
+    "Los canales de Tunarr llegan directo de Tunarr, sin recodificar.\nUsa H.264 con AAC o AC-3 en Tunarr. Desactivado: todo por el servidor.",
     "Escribir",
     "Escr\303\255belos con el teclado",
     "A CONTINUACI\303\223N",

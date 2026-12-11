@@ -145,6 +145,13 @@ struct PlayerState {
     volatile bool stream_ended;  // live: the decode thread reached the end
     bool     open_cancelled;     // the last reopen ended because the user pressed O
     bool     live_no_copy;       // live: the server refused a copy; re-encode this session
+    // Live TV through Tunarr (api_tunarr.h): the channel's own stream, opened
+    // without Jellyfin; "" when Jellyfin serves it.  live_number is the
+    // channel's number for matching it, and tunarr_strikes the times that
+    // stream stopped on its own (two and the channel goes through Jellyfin).
+    char     live_number[16];
+    char     tunarr_url[256];
+    int      tunarr_strikes;
     const JFItem *item;
     u32      req_w, req_h;       // transcode size (H.264 level 3.1 cap)
     char     session_id[64];     // Jellyfin PlaySessionId (re-minted per seek)
@@ -242,6 +249,12 @@ void build_stream_url(char *url, int url_sz, const PlayerState *ps,
 // fatal_on_eof: a network error stops playback (initial open) instead of
 // just ending the prefill (seek re-prime).  guard_max bounds the loop.
 void player_prefill(PlayerState *ps, bool fatal_on_eof, int guard_max);
+
+// Live TV: ask Tunarr for this channel's own stream (player_seek.cpp).  True
+// with ps->tunarr_url set and ps->source made the Tunarr one (no session, no
+// live stream id); false with tunarr_url "" when Jellyfin is to serve it.
+// Blocking: one small request to Tunarr.
+bool player_tunarr_resolve(PlayerState *ps);
 
 // -------------------------------------------------------
 // core/player_menu.cpp — AUDIO / CC track popup handling
